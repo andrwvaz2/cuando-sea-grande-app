@@ -69,6 +69,7 @@ body {
   /* Textura muy sutil de papel de dibujo sin ruido visual */
   background-image: radial-gradient(rgba(59, 47, 42, 0.045) 1px, transparent 0);
   background-size: 24px 24px;
+  background-position: 0 var(--bg-parallax, 0px);
   -webkit-font-smoothing: antialiased;
   overflow-x: hidden;
 }
@@ -240,8 +241,8 @@ a:hover {
 }
 
 .btn:active {
-  transform: translateY(3px);
-  box-shadow: 0 1px 0 var(--tinta);
+  transform: translateY(4px);
+  box-shadow: 0 0 0 var(--tinta);
 }
 
 .btn-primary {
@@ -404,18 +405,24 @@ a:hover {
   padding: 6px 12px;
   background: var(--papel-claro);
   color: var(--tinta);
-  border: 2px solid var(--borde-suave);
+  border: 2px solid var(--tinta);
   border-radius: var(--radio-pill);
+  box-shadow: 0 2px 0 var(--tinta);
   font-family: var(--font-cuerpo);
   font-size: 0.84rem;
   font-weight: 600;
   white-space: nowrap;
   cursor: pointer;
-  transition: border-color 0.15s ease, background-color 0.15s ease;
+  transition: transform 0.1s ease, box-shadow 0.1s ease, background-color 0.15s ease;
 }
 
 .step-btn:hover {
-  border-color: var(--tinta);
+  background: var(--papel-suave);
+}
+
+.step-btn:active {
+  transform: translateY(2px);
+  box-shadow: 0 0 0 var(--tinta);
 }
 
 .step-btn[aria-pressed="true"] {
@@ -553,17 +560,23 @@ a:hover {
   padding: 9px 18px;
   background: var(--papel);
   color: var(--tinta);
-  border: 2px solid var(--borde-suave);
+  border: 2px solid var(--tinta);
   border-radius: var(--radio-pill);
+  box-shadow: 0 2px 0 var(--tinta);
   font-family: var(--font-cuerpo);
   font-size: 0.94rem;
   font-weight: 600;
   cursor: pointer;
-  transition: border-color 0.15s ease, background-color 0.15s ease;
+  transition: transform 0.1s ease, box-shadow 0.1s ease, background-color 0.15s ease;
 }
 
 .tab-btn:hover {
-  border-color: var(--tinta);
+  background: var(--papel-suave);
+}
+
+.tab-btn:active {
+  transform: translateY(2px);
+  box-shadow: 0 0 0 var(--tinta);
 }
 
 .tab-btn[aria-selected="true"] {
@@ -896,8 +909,8 @@ a:hover {
 }
 
 .kofi-card:active {
-  transform: translateY(3px);
-  box-shadow: 0 1px 0 var(--tinta);
+  transform: translateY(4px);
+  box-shadow: 0 0 0 var(--tinta);
 }
 
 .kofi-text {
@@ -930,6 +943,44 @@ a:hover {
   width: 78px;
   height: auto;
   margin: 0 auto 14px;
+  transform-origin: center center;
+}
+
+.dedication-heart.is-pulsed {
+  animation: heart-beat-once 640ms ease-out 1 both;
+}
+
+@keyframes heart-beat-once {
+  0% {
+    transform: scale(1);
+  }
+  30% {
+    transform: scale(1.14);
+  }
+  56% {
+    transform: scale(0.97);
+  }
+  78% {
+    transform: scale(1.06);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+/* ==========================================================================
+   Revelado suave al hacer scroll (una sola vez, sin repetir)
+   ========================================================================== */
+
+.has-motion .reveal {
+  opacity: 0;
+  transform: translateY(18px);
+  transition: opacity 400ms ease-out, transform 400ms ease-out;
+}
+
+.has-motion .reveal.is-visible {
+  opacity: 1;
+  transform: translateY(0);
 }
 
 .dedication-title {
@@ -1058,9 +1109,34 @@ a:hover {
     scroll-behavior: auto;
   }
 
+  body {
+    background-position: 0 0 !important;
+  }
+
+  .has-motion .reveal {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+
+  .dedication-heart.is-pulsed {
+    animation: none !important;
+  }
+
+  .btn:hover,
+  .btn:active,
+  .step-btn:active,
+  .tab-btn:active,
+  .kofi-card:hover,
+  .kofi-card:active,
+  .oficio-card.is-live:hover {
+    transform: none !important;
+  }
+
   *,
   *::before,
   *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
   }
 }
