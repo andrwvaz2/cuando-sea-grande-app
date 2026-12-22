@@ -1,33 +1,583 @@
-<!DOCTYPE html><html lang="es-MX"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Cuando sea grande — juegos para jugar en familia</title>
-<meta name="description" content="Juegos de roles para niños, hechos por un papá para su hijo. Sin anuncios, sin compras, sin cuentas.">
-<meta property="og:type" content="website">
-<meta property="og:title" content="Cuando sea grande — juegos para jugar en familia">
-<meta property="og:description" content="Juegos de roles para niños, hechos por un papá para su hijo. Sin anuncios, sin compras, sin cuentas.">
-<meta property="og:image" content="https://andrwvaz2.github.io/cuando-sea-grande-app/og.jpg">
-<meta property="og:url" content="https://andrwvaz2.github.io/cuando-sea-grande-app/">
-<meta name="twitter:card" content="summary_large_image">
-<style>body{margin:0;background:#fffaf0;color:#3b2f2a;font-family:Georgia,serif;line-height:1.6}
-main{max-width:720px;margin:0 auto;padding:32px 20px 48px;text-align:center}
-h1{font-size:2.4em;margin:.2em 0}h2{margin-top:1.6em}
-.btn{display:inline-block;margin:8px;padding:14px 22px;border-radius:999px;background:#ef5b4b;color:#fff;text-decoration:none;font-weight:bold}
-.btn.alt{background:#4aa8e0}.card{background:#fff;border:2px solid #3b2f2a22;border-radius:16px;padding:16px;margin:12px 0;text-align:left}
-footer{margin-top:40px;opacity:.85}</style></head><body><main>
-<svg width="90" height="80" viewBox="0 0 90 80"><path d="M45 72 C20 52 8 38 10 24 C12 12 24 6 34 12 C40 15 44 20 45 24 C46 20 50 15 56 12 C66 6 78 12 80 24 C82 38 70 52 45 72 Z" fill="#ef5b4b" stroke="#3b2f2a" stroke-width="3" stroke-linejoin="round"/></svg>
-<h1>Cuando sea grande</h1>
-<p><b>Juegos para jugar en familia, no para quedarse pegado.</b></p>
-<p>Hecho por un papá para su hijo. Si les sirvió, invítenme un café.</p>
-<p><a class="btn" href="https://andrwvaz2.github.io/consultorio-doctor/">Jugar al Doctor ahora</a>
-<a class="btn alt" href="https://github.com/andrwvaz2/consultorio-doctor/releases/latest">Descargar APK Android</a></p>
-<h2>Lo que creemos</h2>
-<div class="card"><b>El juego termina.</b> Nada de rachas, recompensas infinitas ni «vuelve mañana».</div>
-<div class="card"><b>Se juega con alguien.</b> La pantalla es el consultorio; los pacientes son de verdad.</div>
-<div class="card"><b>No se vende nada.</b> Sin anuncios, sin compras, sin notificaciones.</div>
-<div class="card"><b>Calma.</b> Colores de crayón, papel crema, pocos estímulos.</div>
-<div class="card"><b>Deciden los papás.</b> PIN para ajustes, todo vive en el aparato, sin cuentas ni rastreo.</div>
-<p>No voy a afirmar que esto hace más inteligente a su hijo. No lo sé. Lo que sí sé es que mi hijo me pide jugar, firma sus recetas y se ríe. Con eso me basta.</p>
-<h2>Lo que se viene</h2>
-<p>Más oficios dentro de la misma app: veterinario, restaurante, taller, bombero… los que las familias pidan.</p>
-<p><a class="btn" href="https://ko-fi.com/andrwv">Invitar un café</a></p>
-<footer><p><b>Para Piollito y Coneja</b><br><i>que son la razón de todo esto, y los mejores pacientes del consultorio.</i></p></footer>
-</main></body></html>
+<!DOCTYPE html>
+<html lang="es-MX">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Cuando sea grande — Juegos de roles para jugar en familia</title>
+  <meta name="description" content="Juegos de roles para jugar en familia, hechos por un papá para su hijo. Sin anuncios, sin compras, sin cuentas y con cierre natural.">
+  <meta name="theme-color" content="#fffaf0">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Cuando sea grande — Juegos de roles para jugar en familia">
+  <meta property="og:description" content="La pantalla es el escenario; las personas de la casa son quienes participan. Sin anuncios, sin compras y sin cuentas.">
+  <meta property="og:image" content="https://andrwvaz2.github.io/cuando-sea-grande-app/og.jpg">
+  <meta property="og:url" content="https://andrwvaz2.github.io/cuando-sea-grande-app/">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" type="image/svg+xml" href="assets/marca/icono.svg">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#contenido">Saltar al contenido</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand-link" href="#inicio" aria-label="Cuando sea grande, inicio">
+        <img class="brand-icon" src="assets/marca/icono.svg" alt="" width="40" height="40">
+        <span class="brand-name">Cuando sea grande</span>
+      </a>
+
+      <button
+        class="nav-toggle"
+        id="nav-toggle"
+        type="button"
+        aria-expanded="false"
+        aria-controls="site-nav"
+        aria-label="Abrir menú de navegación"
+      >
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <line x1="4" y1="7" x2="20" y2="7" stroke="#3b2f2a" stroke-width="2.5" stroke-linecap="round"/>
+          <line x1="4" y1="12" x2="20" y2="12" stroke="#3b2f2a" stroke-width="2.5" stroke-linecap="round"/>
+          <line x1="4" y1="17" x2="20" y2="17" stroke="#3b2f2a" stroke-width="2.5" stroke-linecap="round"/>
+        </svg>
+      </button>
+
+      <nav class="site-nav" id="site-nav" aria-label="Secciones principales">
+        <a href="#doctor">Doctor</a>
+        <a href="#principios">Lo que creemos</a>
+        <a href="#oficios">Lo que se viene</a>
+        <a href="#preguntas">Preguntas</a>
+        <a href="#cafe">Café</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="contenido">
+    <!-- Hero -->
+    <section class="hero" id="inicio">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <div class="hero-logo-box">
+            <img
+              class="hero-logo"
+              src="assets/marca/logo-principal.svg"
+              alt="Cuando sea grande: un niño se mide junto a un crayón gigante"
+              width="460"
+              height="132"
+            >
+          </div>
+
+          <h1 class="hero-title">Juegos de roles para jugar en familia, no para quedarse pegado.</h1>
+
+          <p class="hero-lead">
+            Mi hijo, en kínder, quería jugar al doctor con nosotros, no solo frente a una pantalla.
+            Así nació esta serie: la tablet es el escenario, las personas de la casa son quienes
+            participan y la partida termina cuando toca.
+          </p>
+
+          <div class="hero-actions">
+            <a
+              class="btn btn-primary"
+              id="cta-jugar-hero"
+              href="https://andrwvaz2.github.io/consultorio-doctor/"
+            >Jugar al Doctor ahora</a>
+            <a
+              class="btn btn-secondary"
+              id="cta-apk-hero"
+              href="https://github.com/andrwvaz2/consultorio-doctor/releases/latest"
+            >Descargar APK (Android)</a>
+          </div>
+
+          <ul class="trust-list" aria-label="Compromisos de la serie">
+            <li><span class="dot dot-verde" aria-hidden="true"></span>Gratuita</li>
+            <li><span class="dot dot-coral" aria-hidden="true"></span>Sin anuncios ni compras</li>
+            <li><span class="dot dot-morado" aria-hidden="true"></span>Sin cuentas ni rastreo</li>
+            <li><span class="dot dot-cielo" aria-hidden="true"></span>Android, iPhone, iPad y navegador</li>
+          </ul>
+        </div>
+
+        <div class="showcase" aria-label="Recorrido por pantallas de Cuando sea grande: Doctor">
+          <div class="phone-frame">
+            <div class="phone-screen">
+              <img
+                id="preview-image"
+                src="assets/capturas/inicio.jpg"
+                alt="Pantalla de inicio del consultorio personalizado con nombre y foto"
+                width="936"
+                height="2048"
+              >
+            </div>
+          </div>
+
+          <p class="screen-caption" id="preview-caption" aria-live="polite">
+            El consultorio se personaliza con el nombre y la foto del doctor o la doctora.
+          </p>
+
+          <div class="step-switcher" role="group" aria-label="Elegir pantalla de muestra">
+            <button
+              class="step-btn"
+              type="button"
+              data-src="assets/capturas/inicio.jpg"
+              data-alt="Pantalla de inicio del consultorio personalizado con nombre y foto"
+              data-caption="El consultorio se personaliza con el nombre y la foto del doctor o la doctora."
+              aria-pressed="true"
+            >1. Inicio</button>
+            <button
+              class="step-btn"
+              type="button"
+              data-src="assets/capturas/sala-espera.jpg"
+              data-alt="Sala de espera con tarjetas para mamá, papá, hermana, abuelo, abuela y primo"
+              data-caption="En la sala de espera esperan las personas reales de la casa."
+              aria-pressed="false"
+            >2. Pacientes</button>
+            <button
+              class="step-btn"
+              type="button"
+              data-src="assets/capturas/tratamiento.jpg"
+              data-alt="Opciones de tratamiento con dibujos de paleta de hielo, sopita, curita y besito"
+              data-caption="Después de revisar, elige el tratamiento: paleta, sopita, agua o besito."
+              aria-pressed="false"
+            >3. Tratamiento</button>
+            <button
+              class="step-btn"
+              type="button"
+              data-src="assets/capturas/receta.jpg"
+              data-alt="Receta médica infantil firmada con el dedo"
+              data-caption="Firma la receta con el dedo, la guarda si quieren y la partida termina."
+              aria-pressed="false"
+            >4. Receta</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="divider-wrap" aria-hidden="true">
+      <img class="divider-img" src="assets/marca/separador.svg" alt="" width="220" height="10">
+    </div>
+
+    <!-- Primera app e instalación -->
+    <section class="section" id="doctor" aria-labelledby="titulo-doctor">
+      <div class="container">
+        <div class="section-header">
+          <p class="section-kicker">Primera app de la serie</p>
+          <h2 class="section-title" id="titulo-doctor">Cuando sea grande: Doctor</h2>
+          <p class="section-intro">
+            Sala de espera con la familia, tarjetas de síntomas con dibujos, rayos X con la cámara,
+            tratamientos editables y receta firmada con el dedo. Todo se configura a su gusto.
+          </p>
+        </div>
+
+        <div class="doctor-panel">
+          <div class="doctor-top">
+            <img
+              class="oficio-badge-img"
+              src="assets/marca/oficio-doctor.svg"
+              alt="Ícono de Cuando sea grande: Doctor, un corazón coral con curita y rayitas de estatura"
+              width="112"
+              height="112"
+            >
+            <div>
+              <span class="status-tag">
+                <span class="dot dot-verde" aria-hidden="true"></span>
+                Disponible ahora
+              </span>
+              <h3 class="doctor-heading">Lista para jugar en casa en menos de dos minutos</h3>
+              <p class="doctor-desc">
+                La primera vez pide el nombre del doctor o la doctora y un PIN de 4 números para los
+                ajustes de papás. A partir de ahí se puede personalizar el logo con foto, los
+                pacientes, las frases de las recetas y los tratamientos.
+              </p>
+            </div>
+          </div>
+
+          <div class="install-block" id="instalar">
+            <p class="install-label">Cómo abrirla o instalarla según su aparato</p>
+
+            <div class="tab-list" role="tablist" aria-label="Elegir dispositivo">
+              <button
+                class="tab-btn"
+                id="tab-ios"
+                type="button"
+                role="tab"
+                aria-selected="true"
+                aria-controls="panel-ios"
+              >iPhone y iPad</button>
+              <button
+                class="tab-btn"
+                id="tab-android"
+                type="button"
+                role="tab"
+                aria-selected="false"
+                aria-controls="panel-android"
+              >Android (APK)</button>
+              <button
+                class="tab-btn"
+                id="tab-web"
+                type="button"
+                role="tab"
+                aria-selected="false"
+                aria-controls="panel-web"
+              >Navegador</button>
+            </div>
+
+            <div class="tab-panel" id="panel-ios" role="tabpanel" aria-labelledby="tab-ios">
+              <ol class="install-steps">
+                <li>
+                  <span class="step-num" aria-hidden="true">1</span>
+                  <p>Abre el enlace de <strong>Cuando sea grande: Doctor</strong> directamente en <strong>Safari</strong>.</p>
+                </li>
+                <li>
+                  <span class="step-num" aria-hidden="true">2</span>
+                  <p>Toca el botón <strong>Compartir</strong> y elige <strong>Agregar a pantalla de inicio</strong>.</p>
+                </li>
+                <li>
+                  <span class="step-num" aria-hidden="true">3</span>
+                  <p>Queda instalada como app. Se carga desde GitHub Pages y sus datos viven en ese aparato.</p>
+                </li>
+              </ol>
+              <div class="install-footer">
+                <p class="install-note">En iPhone y iPad conviene usar Safari; otros navegadores no instalan apps web en la pantalla de inicio.</p>
+                <a class="btn btn-primary" href="https://andrwvaz2.github.io/consultorio-doctor/">Abrir en Safari</a>
+              </div>
+            </div>
+
+            <div class="tab-panel" id="panel-android" role="tabpanel" aria-labelledby="tab-android" hidden>
+              <ol class="install-steps">
+                <li>
+                  <span class="step-num" aria-hidden="true">1</span>
+                  <p>Descarga el archivo <strong>APK</strong> desde la sección de versiones en GitHub.</p>
+                </li>
+                <li>
+                  <span class="step-num" aria-hidden="true">2</span>
+                  <p>Abre el archivo descargado y autoriza la instalación cuando Android pregunte.</p>
+                </li>
+                <li>
+                  <span class="step-num" aria-hidden="true">3</span>
+                  <p>Configura el nombre del doctor o la doctora y el PIN de 4 números para papás.</p>
+                </li>
+              </ol>
+              <div class="install-footer">
+                <p class="install-note">Android avisa que es de origen desconocido; es normal porque aún no está en Play Store.</p>
+                <a class="btn btn-secondary" href="https://github.com/andrwvaz2/consultorio-doctor/releases/latest">Ir a Releases (APK)</a>
+              </div>
+            </div>
+
+            <div class="tab-panel" id="panel-web" role="tabpanel" aria-labelledby="tab-web" hidden>
+              <ol class="install-steps">
+                <li>
+                  <span class="step-num" aria-hidden="true">1</span>
+                  <p>Abre el enlace desde cualquier navegador moderno en tablet, computadora o teléfono.</p>
+                </li>
+                <li>
+                  <span class="step-num" aria-hidden="true">2</span>
+                  <p>No requiere registro ni descargar nada para probarla en el momento.</p>
+                </li>
+                <li>
+                  <span class="step-num" aria-hidden="true">3</span>
+                  <p>Puedes exportar e importar la configuración desde <strong>Ajustes → Datos</strong>.</p>
+                </li>
+              </ol>
+              <div class="install-footer">
+                <p class="install-note">Si otorgas permiso de cámara (HTTPS), también funcionan los rayos X y la foto del logo.</p>
+                <a class="btn btn-primary" href="https://andrwvaz2.github.io/consultorio-doctor/">Abrir en el navegador</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="divider-wrap" aria-hidden="true">
+      <img class="divider-img" src="assets/marca/separador.svg" alt="" width="220" height="10">
+    </div>
+
+    <!-- Principios -->
+    <section class="section" id="principios" aria-labelledby="titulo-principios">
+      <div class="container">
+        <div class="section-header">
+          <p class="section-kicker">Criterios de diseño</p>
+          <h2 class="section-title" id="titulo-principios">Lo que creemos</h2>
+          <p class="section-intro">
+            Cada entrega de la serie sigue las mismas reglas antes de publicarse. Son decisiones
+            pensadas para que jugar sea tranquilo y fácil de cerrar.
+          </p>
+        </div>
+
+        <div class="principles-grid">
+          <article class="principle-card">
+            <div class="crayon-bar bar-coral" aria-hidden="true"></div>
+            <h3>El juego termina</h3>
+            <p>
+              Una partida dura unos minutos y llega a un cierre natural. Nada de rachas,
+              recompensas infinitas, niveles ni mensajes de «vuelve mañana».
+            </p>
+          </article>
+
+          <article class="principle-card">
+            <div class="crayon-bar bar-amarillo" aria-hidden="true"></div>
+            <h3>Se juega con alguien</h3>
+            <p>
+              La pantalla es el consultorio; los pacientes son de verdad. La partida necesita una
+              persona presente que responda y espere su turno.
+            </p>
+          </article>
+
+          <article class="principle-card">
+            <div class="crayon-bar bar-cielo" aria-hidden="true"></div>
+            <h3>No se vende nada</h3>
+            <p>
+              Sin anuncios, sin compras dentro de la app y sin notificaciones. El enlace de Ko-fi
+              vive solo dentro de los ajustes de papás.
+            </p>
+          </article>
+
+          <article class="principle-card">
+            <div class="crayon-bar bar-verde" aria-hidden="true"></div>
+            <h3>Calma</h3>
+            <p>
+              Colores de crayón sobre papel crema, pocos estímulos a la vez y sonido que acompaña
+              solo cuando el niño toca, sin música de fondo ni neón parpadeante.
+            </p>
+          </article>
+
+          <article class="principle-card">
+            <div class="crayon-bar bar-morado" aria-hidden="true"></div>
+            <h3>Deciden los papás</h3>
+            <p>
+              Ajustes detrás de un PIN de 4 números y todo guardado en el aparato: sin cuentas ni
+              rastreo. En Android, la única salida a la red es una consulta anónima al día para
+              avisar si hay versión nueva, declarada dentro de la app.
+            </p>
+          </article>
+
+          <blockquote class="honest-quote">
+            <p>
+              No voy a afirmar que esto hace más inteligente a su hijo. No lo sé. Lo que sí sé es
+              que mi hijo me pide jugar, firma sus recetas y se ríe. Con eso me basta.
+            </p>
+            <footer>— Un papá construyendo juegos para su hijo</footer>
+          </blockquote>
+        </div>
+      </div>
+    </section>
+
+    <div class="divider-wrap" aria-hidden="true">
+      <img class="divider-img" src="assets/marca/separador.svg" alt="" width="220" height="10">
+    </div>
+
+    <!-- Próximos oficios -->
+    <section class="section" id="oficios" aria-labelledby="titulo-oficios">
+      <div class="container">
+        <div class="section-header">
+          <p class="section-kicker">La serie Cuando sea grande</p>
+          <h2 class="section-title" id="titulo-oficios">Lo que se viene</h2>
+          <p class="section-intro">
+            Doctor es la primera entrega. La idea es que más oficios vivan dentro de la misma app
+            —veterinario, restaurante, taller, estética, escuela, bombero y más—, elegidos según
+            lo que pidan las familias y sin prometer fechas.
+          </p>
+        </div>
+
+        <div class="oficios-grid">
+          <a class="oficio-card is-live" href="https://andrwvaz2.github.io/consultorio-doctor/">
+            <img src="assets/marca/oficio-doctor.svg" alt="" width="96" height="96">
+            <h3>Doctor</h3>
+            <span class="oficio-state">
+              <span class="dot dot-verde" aria-hidden="true"></span>
+              Disponible
+            </span>
+          </a>
+
+          <div class="oficio-card">
+            <img src="assets/marca/oficio-veterinario.svg" alt="" width="96" height="96">
+            <h3>Veterinario</h3>
+            <span class="oficio-state">En camino</span>
+          </div>
+
+          <div class="oficio-card">
+            <img src="assets/marca/oficio-chef.svg" alt="" width="96" height="96">
+            <h3>Chef</h3>
+            <span class="oficio-state">En camino</span>
+          </div>
+
+          <div class="oficio-card">
+            <img src="assets/marca/oficio-mecanico.svg" alt="" width="96" height="96">
+            <h3>Mecánico</h3>
+            <span class="oficio-state">En camino</span>
+          </div>
+
+          <div class="oficio-card">
+            <img src="assets/marca/oficio-estilista.svg" alt="" width="96" height="96">
+            <h3>Estilista</h3>
+            <span class="oficio-state">En camino</span>
+          </div>
+
+          <div class="oficio-card">
+            <img src="assets/marca/oficio-maestro.svg" alt="" width="96" height="96">
+            <h3>Maestro</h3>
+            <span class="oficio-state">En camino</span>
+          </div>
+        </div>
+
+        <div class="oficios-cta">
+          <p>
+            También sumaremos un corazón dibujado por un niño al aviso de bienvenida de la app.
+            Si en casa les gustaría jugar a algún oficio en particular, pueden abrir un issue o
+            dejar un comentario contando cuál quisieran ver después.
+          </p>
+          <a
+            class="btn btn-secondary"
+            id="cta-proponer-oficio"
+            href="https://github.com/andrwvaz2/consultorio-doctor/issues"
+          >Proponer el siguiente oficio</a>
+        </div>
+      </div>
+    </section>
+
+    <div class="divider-wrap" aria-hidden="true">
+      <img class="divider-img" src="assets/marca/separador.svg" alt="" width="220" height="10">
+    </div>
+
+    <!-- Preguntas frecuentes -->
+    <section class="section" id="preguntas" aria-labelledby="titulo-preguntas">
+      <div class="container">
+        <div class="section-header">
+          <p class="section-kicker">Antes de instalar</p>
+          <h2 class="section-title" id="titulo-preguntas">Preguntas frecuentes para papás</h2>
+        </div>
+
+        <div class="faq-list">
+          <details class="faq-item">
+            <summary>
+              <span>¿Por qué Android dice que la app es de origen desconocido?</span>
+              <span class="faq-plus" aria-hidden="true">+</span>
+            </summary>
+            <div class="faq-body">
+              <p>
+                Porque por ahora la app se distribuye como archivo APK desde GitHub y todavía no
+                está publicada en Play Store. Todo el código fuente está abierto en
+                <a href="https://github.com/andrwvaz2/consultorio-doctor">GitHub</a> para quien
+                quiera revisarlo antes de instalarla.
+              </p>
+            </div>
+          </details>
+
+          <details class="faq-item">
+            <summary>
+              <span>¿Qué pasa con las fotos, los nombres y las recetas?</span>
+              <span class="faq-plus" aria-hidden="true">+</span>
+            </summary>
+            <div class="faq-body">
+              <p>
+                Todo se guarda únicamente en el aparato. No hay cuentas, servidores, analítica ni
+                rastreo. Nada sale del teléfono o la tablet salvo la imagen de una receta si un
+                adulto decide compartirla. En Android, la única consulta a internet es una llamada
+                anónima al día a GitHub Releases para avisar en Ajustes si existe una versión nueva.
+              </p>
+            </div>
+          </details>
+
+          <details class="faq-item">
+            <summary>
+              <span>¿Qué se puede personalizar dentro del consultorio?</span>
+              <span class="faq-plus" aria-hidden="true">+</span>
+            </summary>
+            <div class="faq-body">
+              <p>
+                Detrás del PIN de papás pueden cambiar el nombre del doctor o la doctora, el lema,
+                la foto o dibujo del consultorio, la lista de pacientes de la familia, las frases
+                de las recetas, los tratamientos y las opciones de sonido y voz.
+              </p>
+            </div>
+          </details>
+
+          <details class="faq-item">
+            <summary>
+              <span>¿Qué pasa si olvidamos el PIN de papás?</span>
+              <span class="faq-plus" aria-hidden="true">+</span>
+            </summary>
+            <div class="faq-body">
+              <p>
+                Como no existen cuentas ni correo de recuperación, si se olvida el PIN hay que
+                borrar los datos de la app (o del sitio en el navegador) desde los ajustes del
+                aparato y volver a configurarla. Antes de cambiar de dispositivo conviene guardar un
+                respaldo en <strong>Ajustes → Datos → Exportar configuración</strong>.
+              </p>
+            </div>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- Café -->
+    <section class="cafe-section" id="cafe" aria-labelledby="titulo-cafe">
+      <div class="container">
+        <h2 class="section-title" id="titulo-cafe">Café</h2>
+        <p class="cafe-lead">
+          La app es gratuita y seguirá sin anuncios. Si les sirvió en casa y quieren apoyar el
+          proyecto, pueden invitarme un café:
+        </p>
+
+        <a class="kofi-card" id="cta-kofi" href="https://ko-fi.com/andrwv" aria-label="Invitar un café en ko-fi.com/andrwv">
+          <svg width="52" height="52" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+            <defs>
+              <clipPath id="mug-clip">
+                <path d="M12 24 C12 22.5 14 22 27 22 C40 22 42 22.5 42 24 L40.5 46 C40 51 35 53.5 27 53.5 C19 53.5 14 51 13.5 46 Z"/>
+              </clipPath>
+            </defs>
+            <path d="M21 16 C19.5 13 22 10.5 21 7.5" stroke="#3b2f2a" stroke-width="2.8" stroke-linecap="round"/>
+            <path d="M28 15 C26.5 11.8 29.5 9.5 28 6" stroke="#3b2f2a" stroke-width="2.8" stroke-linecap="round"/>
+            <path d="M35 16.5 C33.8 13.5 36 11 35 8.5" stroke="#3b2f2a" stroke-width="2.8" stroke-linecap="round"/>
+            <path d="M41.5 27.5 C49.5 27 52.5 31 52 36.5 C51.5 42 47.5 45 40.8 44.5" stroke="#3b2f2a" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M12 24 C12 22.5 14 22 27 22 C40 22 42 22.5 42 24 L40.5 46 C40 51 35 53.5 27 53.5 C19 53.5 14 51 13.5 46 Z" fill="#ffc933"/>
+            <g clip-path="url(#mug-clip)" stroke="#ffe07a" stroke-width="1.6" stroke-linecap="round" opacity="0.85">
+              <line x1="8" y1="30" x2="22" y2="20"/>
+              <line x1="8" y1="37" x2="31" y2="20"/>
+              <line x1="9" y1="44" x2="40" y2="20"/>
+              <line x1="11" y1="50" x2="45" y2="24"/>
+              <line x1="16" y1="54" x2="45" y2="32"/>
+              <line x1="25" y1="55" x2="45" y2="40"/>
+            </g>
+            <path d="M12 24 C12 22.5 14 22 27 22 C40 22 42 22.5 42 24 L40.5 46 C40 51 35 53.5 27 53.5 C19 53.5 14 51 13.5 46 Z" stroke="#3b2f2a" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M27 45 C22.5 41.2 19.5 38.4 19.8 35.4 C20 33 22.3 31.8 24.4 32.8 C25.6 33.4 26.5 34.4 27 35.4 C27.5 34.4 28.4 33.4 29.6 32.8 C31.7 31.8 34 33 34.2 35.4 C34.5 38.4 31.5 41.2 27 45 Z" fill="#ef5b4b" stroke="#3b2f2a" stroke-width="2.4" stroke-linejoin="round"/>
+          </svg>
+          <span class="kofi-text">
+            <span class="kofi-title">Invitar un café</span>
+            <span class="kofi-url">ko-fi.com/andrwv</span>
+          </span>
+        </a>
+      </div>
+    </section>
+
+    <div class="divider-wrap" aria-hidden="true">
+      <img class="divider-img" src="assets/marca/separador.svg" alt="" width="220" height="10">
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <img
+        class="dedication-heart"
+        src="assets/marca/corazon.svg"
+        alt="Corazón dibujado por un niño"
+        width="78"
+        height="69"
+      >
+      <p class="dedication-title">Para Piollito y Coneja</p>
+      <p class="dedication-note">
+        que son la razón de todo esto, y los mejores pacientes del consultorio.
+      </p>
+
+      <div class="colophon">
+        <span>Cuando sea grande · Sin anuncios, sin cuentas y sin rastreo</span>
+        <div class="colophon-links">
+          <a href="https://github.com/andrwvaz2/consultorio-doctor">Código en GitHub</a>
+          <a href="https://github.com/andrwvaz2/consultorio-doctor/releases/latest">Última versión</a>
+          <a href="assets/fonts/OFL-gochihand.txt">Licencia Gochi Hand (OFL)</a>
+          <a href="assets/fonts/OFL-patrickhand.txt">Licencia Patrick Hand (OFL)</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="app.js" defer></script>
+</body>
+</html>
