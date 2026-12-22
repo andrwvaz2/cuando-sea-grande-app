@@ -1,0 +1,1066 @@
+/* ==========================================================================
+   Cuando sea grande — Sistema de diseño
+   Paleta oficial: Papel, Tinta y cinco colores planos de crayón.
+   Tipografías locales bajo licencia SIL Open Font License (assets/fonts/).
+   ========================================================================== */
+
+@font-face {
+  font-family: "Gochi Hand";
+  src: url("assets/fonts/GochiHand-Regular.ttf") format("truetype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Patrick Hand";
+  src: url("assets/fonts/PatrickHand-Regular.ttf") format("truetype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root {
+  /* Paleta oficial */
+  --papel: #fffaf0;
+  --papel-claro: #fffdf8;
+  --papel-suave: #f6eedf;
+  --borde-suave: #e5d9c3;
+  --tinta: #3b2f2a;
+  --tinta-suave: #5d4d45;
+  --coral: #ef5b4b;
+  --coral-hover: #e14d3d;
+  --amarillo: #ffc933;
+  --cielo: #4aa8e0;
+  --verde: #58b947;
+  --morado: #8e5bc0;
+
+  /* Tipografía */
+  --font-display: "Gochi Hand", cursive;
+  --font-nota: "Patrick Hand", cursive;
+  --font-cuerpo: "Avenir Next", "Segoe UI", -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif;
+
+  /* Ritmo y dimensiones */
+  --ancho-max: 1080px;
+  --radio-lg: 26px;
+  --radio-md: 18px;
+  --radio-pill: 999px;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  background-color: var(--papel);
+  color: var(--tinta);
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-cuerpo);
+  font-size: 17px;
+  line-height: 1.65;
+  color: var(--tinta);
+  background-color: var(--papel);
+  /* Textura muy sutil de papel de dibujo sin ruido visual */
+  background-image: radial-gradient(rgba(59, 47, 42, 0.045) 1px, transparent 0);
+  background-size: 24px 24px;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+  display: block;
+}
+
+a {
+  color: var(--tinta);
+  text-decoration-color: rgba(59, 47, 42, 0.35);
+  text-underline-offset: 3px;
+  transition: color 0.15s ease, text-decoration-color 0.15s ease;
+}
+
+a:hover {
+  text-decoration-color: var(--tinta);
+}
+
+:focus-visible {
+  outline: 3px solid var(--cielo);
+  outline-offset: 3px;
+  border-radius: 6px;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.skip-link {
+  position: absolute;
+  left: -9999px;
+  top: 12px;
+  z-index: 200;
+  padding: 10px 18px;
+  background: var(--tinta);
+  color: var(--papel);
+  border-radius: var(--radio-pill);
+  text-decoration: none;
+  font-weight: 600;
+}
+
+.skip-link:focus {
+  left: 16px;
+}
+
+.container {
+  width: 100%;
+  max-width: var(--ancho-max);
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+/* ==========================================================================
+   Encabezado de navegación
+   Por debajo de 96 px de alto se usa solo el ícono (icono.svg).
+   ========================================================================== */
+
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: rgba(255, 250, 240, 0.94);
+  backdrop-filter: blur(8px);
+  border-bottom: 1.5px solid var(--borde-suave);
+}
+
+.header-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  min-height: 68px;
+}
+
+.brand-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  text-decoration: none;
+  color: var(--tinta);
+  flex-shrink: 0;
+}
+
+.brand-icon {
+  width: 40px;
+  height: 40px;
+  border-radius: 10px;
+}
+
+.brand-name {
+  font-family: var(--font-display);
+  font-size: 1.35rem;
+  line-height: 1;
+  letter-spacing: 0.01em;
+}
+
+.site-nav {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.site-nav a {
+  padding: 8px 14px;
+  border-radius: var(--radio-pill);
+  text-decoration: none;
+  font-size: 0.95rem;
+  font-weight: 500;
+  color: var(--tinta-suave);
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.site-nav a:hover {
+  background-color: var(--papel-suave);
+  color: var(--tinta);
+}
+
+.nav-toggle {
+  display: none;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  background: var(--papel-claro);
+  border: 2px solid var(--tinta);
+  border-radius: 12px;
+  color: var(--tinta);
+  cursor: pointer;
+}
+
+/* ==========================================================================
+   Botones táctiles (fieles al trazo y color de la app)
+   ========================================================================== */
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 50px;
+  padding: 11px 26px;
+  border: 2.5px solid var(--tinta);
+  border-radius: var(--radio-pill);
+  box-shadow: 0 4px 0 var(--tinta);
+  font-family: var(--font-display);
+  font-size: 1.3rem;
+  line-height: 1.1;
+  letter-spacing: 0.01em;
+  text-decoration: none;
+  cursor: pointer;
+  transition: transform 0.12s ease, box-shadow 0.12s ease, background-color 0.12s ease;
+}
+
+.btn:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 5px 0 var(--tinta);
+}
+
+.btn:active {
+  transform: translateY(3px);
+  box-shadow: 0 1px 0 var(--tinta);
+}
+
+.btn-primary {
+  background: var(--coral);
+  color: var(--papel);
+}
+
+.btn-primary:hover {
+  background: var(--coral-hover);
+  color: var(--papel);
+}
+
+.btn-secondary {
+  background: var(--papel-claro);
+  color: var(--tinta);
+}
+
+.btn-secondary:hover {
+  background: var(--papel-suave);
+  color: var(--tinta);
+}
+
+/* ==========================================================================
+   Sección Hero
+   ========================================================================== */
+
+.hero {
+  padding: 56px 0 64px;
+}
+
+.hero-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.12fr) minmax(300px, 0.88fr);
+  gap: 48px;
+  align-items: center;
+}
+
+.hero-logo-box {
+  /* Fondo siempre papel y margen libre amplio alrededor del logotipo */
+  background: var(--papel);
+  padding: 20px 24px 20px 0;
+  margin-bottom: 18px;
+  max-width: 460px;
+}
+
+.hero-logo {
+  width: 100%;
+  height: auto;
+}
+
+.hero-title {
+  margin: 0 0 16px;
+  font-family: var(--font-display);
+  font-size: clamp(2rem, 3.6vw, 2.75rem);
+  font-weight: 400;
+  line-height: 1.15;
+  letter-spacing: 0.005em;
+  color: var(--tinta);
+}
+
+.hero-lead {
+  margin: 0 0 28px;
+  font-size: 1.08rem;
+  color: var(--tinta-suave);
+  max-width: 54ch;
+}
+
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  margin-bottom: 24px;
+}
+
+.trust-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 20px;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  font-size: 0.94rem;
+  color: var(--tinta-suave);
+}
+
+.trust-list li {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  border: 1.5px solid var(--tinta);
+  flex-shrink: 0;
+}
+
+.dot-coral { background: var(--coral); }
+.dot-amarillo { background: var(--amarillo); }
+.dot-cielo { background: var(--cielo); }
+.dot-verde { background: var(--verde); }
+.dot-morado { background: var(--morado); }
+
+/* Escaparate interactivo de capturas reales */
+
+.showcase {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 18px;
+}
+
+.phone-frame {
+  width: 100%;
+  max-width: 262px;
+  padding: 9px;
+  background: var(--papel-claro);
+  border: 3px solid var(--tinta);
+  border-radius: 30px;
+  box-shadow: 0 6px 0 var(--tinta);
+}
+
+.phone-screen {
+  position: relative;
+  border-radius: 20px;
+  overflow: hidden;
+  background: var(--papel);
+  border: 1.5px solid var(--borde-suave);
+  aspect-ratio: 936 / 2048;
+}
+
+.phone-screen img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top center;
+}
+
+.screen-caption {
+  margin: 0;
+  font-family: var(--font-nota);
+  font-size: 1.2rem;
+  line-height: 1.3;
+  color: var(--tinta);
+  text-align: center;
+  min-height: 2.6em;
+  max-width: 32ch;
+}
+
+.step-switcher {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 6px;
+}
+
+.step-btn {
+  padding: 6px 12px;
+  background: var(--papel-claro);
+  color: var(--tinta);
+  border: 2px solid var(--borde-suave);
+  border-radius: var(--radio-pill);
+  font-family: var(--font-cuerpo);
+  font-size: 0.84rem;
+  font-weight: 600;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: border-color 0.15s ease, background-color 0.15s ease;
+}
+
+.step-btn:hover {
+  border-color: var(--tinta);
+}
+
+.step-btn[aria-pressed="true"] {
+  background: var(--amarillo);
+  border-color: var(--tinta);
+  color: var(--tinta);
+}
+
+/* ==========================================================================
+   Estructura general de secciones
+   ========================================================================== */
+
+.section {
+  padding: 64px 0;
+}
+
+.section-header {
+  max-width: 66ch;
+  margin-bottom: 36px;
+}
+
+.section-kicker {
+  margin: 0 0 6px;
+  font-size: 0.85rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--tinta-suave);
+}
+
+.section-title {
+  margin: 0 0 12px;
+  font-family: var(--font-display);
+  font-size: clamp(1.9rem, 3vw, 2.4rem);
+  font-weight: 400;
+  line-height: 1.15;
+  color: var(--tinta);
+}
+
+.section-intro {
+  margin: 0;
+  color: var(--tinta-suave);
+  font-size: 1.05rem;
+}
+
+.divider-wrap {
+  display: flex;
+  justify-content: center;
+  padding: 6px 0;
+}
+
+.divider-img {
+  width: 220px;
+  height: auto;
+}
+
+/* ==========================================================================
+   Sección Doctor + Instalación por dispositivo
+   ========================================================================== */
+
+.doctor-panel {
+  background: var(--papel-claro);
+  border: 2px solid var(--borde-suave);
+  border-radius: var(--radio-lg);
+  padding: 36px;
+}
+
+.doctor-top {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 28px;
+  align-items: center;
+  padding-bottom: 30px;
+  border-bottom: 1.5px solid var(--borde-suave);
+}
+
+.oficio-badge-img {
+  width: 112px;
+  height: 112px;
+  border-radius: 20px;
+  background: var(--papel);
+  border: 1.5px solid var(--borde-suave);
+  padding: 6px;
+}
+
+.status-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 4px 12px;
+  background: var(--papel-suave);
+  border: 1.5px solid var(--borde-suave);
+  border-radius: var(--radio-pill);
+  font-size: 0.84rem;
+  font-weight: 600;
+  color: var(--tinta);
+  margin-bottom: 8px;
+}
+
+.doctor-heading {
+  margin: 0 0 8px;
+  font-family: var(--font-display);
+  font-size: clamp(1.7rem, 2.5vw, 2.1rem);
+  font-weight: 400;
+  line-height: 1.15;
+}
+
+.doctor-desc {
+  margin: 0;
+  color: var(--tinta-suave);
+  max-width: 64ch;
+}
+
+/* Tabs de instalación */
+
+.install-block {
+  padding-top: 28px;
+}
+
+.install-label {
+  margin: 0 0 14px;
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: var(--tinta);
+}
+
+.tab-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 22px;
+}
+
+.tab-btn {
+  padding: 9px 18px;
+  background: var(--papel);
+  color: var(--tinta);
+  border: 2px solid var(--borde-suave);
+  border-radius: var(--radio-pill);
+  font-family: var(--font-cuerpo);
+  font-size: 0.94rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: border-color 0.15s ease, background-color 0.15s ease;
+}
+
+.tab-btn:hover {
+  border-color: var(--tinta);
+}
+
+.tab-btn[aria-selected="true"] {
+  background: var(--tinta);
+  border-color: var(--tinta);
+  color: var(--papel);
+}
+
+.tab-panel[hidden] {
+  display: none;
+}
+
+.install-steps {
+  list-style: none;
+  margin: 0 0 18px;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.install-steps li {
+  background: var(--papel);
+  border: 1.5px solid var(--borde-suave);
+  border-radius: var(--radio-md);
+  padding: 18px;
+}
+
+.step-num {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 30px;
+  height: 30px;
+  margin-bottom: 10px;
+  border-radius: 50%;
+  background: var(--amarillo);
+  border: 2px solid var(--tinta);
+  font-family: var(--font-display);
+  font-size: 1.1rem;
+  color: var(--tinta);
+}
+
+.install-steps p {
+  margin: 0;
+  font-size: 0.95rem;
+  color: var(--tinta-suave);
+}
+
+.install-steps strong {
+  color: var(--tinta);
+}
+
+.install-note {
+  margin: 0;
+  font-size: 0.94rem;
+  color: var(--tinta-suave);
+}
+
+.install-footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-top: 16px;
+}
+
+/* ==========================================================================
+   Principios — Lo que creemos
+   ========================================================================== */
+
+.principles-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.principle-card {
+  background: var(--papel-claro);
+  border: 1.5px solid var(--borde-suave);
+  border-radius: var(--radio-md);
+  padding: 24px 26px;
+}
+
+.crayon-bar {
+  width: 44px;
+  height: 5px;
+  border-radius: 999px;
+  margin-bottom: 14px;
+}
+
+.bar-coral { background: var(--coral); }
+.bar-amarillo { background: var(--amarillo); }
+.bar-cielo { background: var(--cielo); }
+.bar-verde { background: var(--verde); }
+.bar-morado { background: var(--morado); }
+
+.principle-card h3 {
+  margin: 0 0 8px;
+  font-family: var(--font-display);
+  font-size: 1.45rem;
+  font-weight: 400;
+  line-height: 1.2;
+  color: var(--tinta);
+}
+
+.principle-card p {
+  margin: 0;
+  font-size: 0.97rem;
+  color: var(--tinta-suave);
+}
+
+.honest-quote {
+  margin: 0;
+  background: var(--papel-suave);
+  border: 1.5px solid var(--borde-suave);
+  border-left: 5px solid var(--coral);
+  border-radius: var(--radio-md);
+  padding: 26px 28px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.honest-quote p {
+  margin: 0;
+  font-size: 1.04rem;
+  color: var(--tinta);
+  line-height: 1.65;
+}
+
+.honest-quote footer {
+  margin-top: 12px;
+  font-family: var(--font-nota);
+  font-size: 1.15rem;
+  color: var(--tinta-suave);
+}
+
+/* ==========================================================================
+   La serie — Los 6 oficios con sus rayitas de estatura
+   ========================================================================== */
+
+.oficios-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
+  margin-bottom: 28px;
+}
+
+.oficio-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  padding: 24px 18px 20px;
+  background: var(--papel);
+  border: 1.5px solid var(--borde-suave);
+  border-radius: var(--radio-md);
+  text-decoration: none;
+  color: var(--tinta);
+  transition: transform 0.14s ease, border-color 0.14s ease, box-shadow 0.14s ease;
+}
+
+.oficio-card.is-live {
+  background: var(--papel-claro);
+  border: 2.5px solid var(--tinta);
+  box-shadow: 0 4px 0 var(--tinta);
+}
+
+.oficio-card.is-live:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 0 var(--tinta);
+}
+
+.oficio-card img {
+  width: 96px;
+  height: 96px;
+  margin-bottom: 12px;
+}
+
+.oficio-card h3 {
+  margin: 0 0 6px;
+  font-family: var(--font-display);
+  font-size: 1.45rem;
+  font-weight: 400;
+  line-height: 1.1;
+}
+
+.oficio-state {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.86rem;
+  font-weight: 600;
+  color: var(--tinta-suave);
+}
+
+.oficio-card.is-live .oficio-state {
+  color: var(--tinta);
+}
+
+.oficios-cta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  padding: 24px 28px;
+  background: var(--papel-claro);
+  border: 1.5px solid var(--borde-suave);
+  border-radius: var(--radio-md);
+}
+
+.oficios-cta p {
+  margin: 0;
+  max-width: 58ch;
+  color: var(--tinta-suave);
+  font-size: 0.98rem;
+}
+
+/* ==========================================================================
+   Preguntas frecuentes para papás
+   ========================================================================== */
+
+.faq-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.faq-item {
+  background: var(--papel-claro);
+  border: 1.5px solid var(--borde-suave);
+  border-radius: var(--radio-md);
+  overflow: hidden;
+}
+
+.faq-item[open] {
+  border-color: var(--tinta);
+}
+
+.faq-item summary {
+  list-style: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 18px 22px;
+  font-weight: 600;
+  font-size: 1.02rem;
+  color: var(--tinta);
+  cursor: pointer;
+}
+
+.faq-item summary::-webkit-details-marker {
+  display: none;
+}
+
+.faq-plus {
+  width: 24px;
+  height: 24px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background: var(--papel-suave);
+  border: 1.5px solid var(--borde-suave);
+  font-family: var(--font-display);
+  font-size: 1.2rem;
+  line-height: 1;
+  flex-shrink: 0;
+  transition: transform 0.15s ease, background-color 0.15s ease;
+}
+
+.faq-item[open] .faq-plus {
+  background: var(--amarillo);
+  border-color: var(--tinta);
+  transform: rotate(45deg);
+}
+
+.faq-body {
+  padding: 0 22px 20px;
+  color: var(--tinta-suave);
+  font-size: 0.96rem;
+}
+
+.faq-body p {
+  margin: 0;
+  max-width: 72ch;
+}
+
+/* ==========================================================================
+   Café y dedicatoria
+   ========================================================================== */
+
+.cafe-section {
+  text-align: center;
+  padding: 56px 0 40px;
+}
+
+.cafe-section .section-title {
+  margin-bottom: 10px;
+}
+
+.cafe-lead {
+  margin: 0 auto 24px;
+  max-width: 48ch;
+  color: var(--tinta-suave);
+}
+
+.kofi-card {
+  display: inline-flex;
+  align-items: center;
+  gap: 16px;
+  padding: 12px 28px 12px 20px;
+  background: var(--papel-claro);
+  color: var(--tinta);
+  border: 3px solid var(--tinta);
+  border-radius: 22px;
+  box-shadow: 0 4px 0 var(--tinta);
+  text-decoration: none;
+  transition: transform 0.12s ease, box-shadow 0.12s ease, background-color 0.12s ease;
+}
+
+.kofi-card:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 5px 0 var(--tinta);
+  background: var(--papel);
+}
+
+.kofi-card:active {
+  transform: translateY(3px);
+  box-shadow: 0 1px 0 var(--tinta);
+}
+
+.kofi-text {
+  display: flex;
+  flex-direction: column;
+  text-align: left;
+  gap: 1px;
+}
+
+.kofi-title {
+  font-family: var(--font-display);
+  font-size: 1.5rem;
+  line-height: 1.05;
+  color: var(--tinta);
+}
+
+.kofi-url {
+  font-family: var(--font-nota);
+  font-size: 1.12rem;
+  line-height: 1.15;
+  color: var(--tinta-suave);
+}
+
+.site-footer {
+  padding: 40px 0 56px;
+  text-align: center;
+}
+
+.dedication-heart {
+  width: 78px;
+  height: auto;
+  margin: 0 auto 14px;
+}
+
+.dedication-title {
+  margin: 0 0 6px;
+  font-family: var(--font-display);
+  font-size: 1.7rem;
+  font-weight: 400;
+  color: var(--tinta);
+}
+
+.dedication-note {
+  margin: 0 auto 36px;
+  max-width: 46ch;
+  font-style: italic;
+  color: var(--tinta-suave);
+}
+
+.colophon {
+  padding-top: 24px;
+  border-top: 1.5px solid var(--borde-suave);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px 24px;
+  font-size: 0.88rem;
+  color: var(--tinta-suave);
+}
+
+.colophon-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+
+/* ==========================================================================
+   Diseño responsivo
+   ========================================================================== */
+
+@media (max-width: 900px) {
+  .hero {
+    padding: 36px 0 48px;
+  }
+
+  .hero-grid {
+    grid-template-columns: 1fr;
+    gap: 40px;
+  }
+
+  .hero-logo-box {
+    max-width: 380px;
+    padding-right: 0;
+  }
+
+  .install-steps {
+    grid-template-columns: 1fr;
+  }
+
+  .principles-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 720px) {
+  .nav-toggle {
+    display: inline-flex;
+  }
+
+  .site-nav {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    flex-direction: column;
+    align-items: stretch;
+    padding: 12px 20px 18px;
+    background: var(--papel);
+    border-bottom: 1.5px solid var(--borde-suave);
+  }
+
+  .site-nav.is-open {
+    display: flex;
+  }
+
+  .site-nav a {
+    padding: 12px 14px;
+    font-size: 1rem;
+  }
+
+  .doctor-panel {
+    padding: 24px 20px;
+  }
+
+  .doctor-top {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+
+  .oficio-badge-img {
+    width: 88px;
+    height: 88px;
+  }
+
+  .oficios-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+  }
+
+  .oficios-cta {
+    padding: 20px;
+  }
+
+  .colophon {
+    justify-content: center;
+    text-align: center;
+  }
+
+  .colophon-links {
+    justify-content: center;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+  }
+}
