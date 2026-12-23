@@ -16,6 +16,7 @@
   font-family: "Patrick Hand";
   src: url("assets/fonts/PatrickHand-Regular.ttf") format("truetype");
   font-weight: 400;
+  size-adjust: 115%; /* x-altura baja: iguala su tamaño óptico al de una sans */
   font-style: normal;
   font-display: swap;
 }
@@ -38,7 +39,7 @@
   /* Tipografía */
   --font-display: "Gochi Hand", cursive;
   --font-nota: "Patrick Hand", cursive;
-  --font-cuerpo: "Avenir Next", "Segoe UI", -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif;
+  --font-cuerpo: "Patrick Hand", "Avenir Next", "Segoe UI", -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif;
 
   /* Ritmo y dimensiones */
   --ancho-max: 1080px;
@@ -63,7 +64,7 @@ body {
   margin: 0;
   font-family: var(--font-cuerpo);
   font-size: 17px;
-  line-height: 1.65;
+  line-height: 1.6;
   color: var(--tinta);
   background-color: var(--papel);
   /* Textura muy sutil de papel de dibujo sin ruido visual */
@@ -156,6 +157,7 @@ a:hover {
 }
 
 .brand-link {
+  min-height: 48px; /* objetivo táctil de la página para adultos; 64px es regla de la app infantil */
   display: inline-flex;
   align-items: center;
   gap: 10px;
@@ -184,6 +186,9 @@ a:hover {
 }
 
 .site-nav a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 48px;
   padding: 8px 14px;
   border-radius: var(--radio-pill);
   text-decoration: none;
@@ -202,8 +207,8 @@ a:hover {
   display: none;
   align-items: center;
   justify-content: center;
-  width: 44px;
-  height: 44px;
+  width: 48px;
+  height: 48px;
   padding: 0;
   background: var(--papel-claro);
   border: 2px solid var(--tinta);
@@ -227,7 +232,7 @@ a:hover {
   border-radius: var(--radio-pill);
   box-shadow: 0 4px 0 var(--tinta);
   font-family: var(--font-display);
-  font-size: 1.3rem;
+  font-size: 1.5rem;
   line-height: 1.1;
   letter-spacing: 0.01em;
   text-decoration: none;
@@ -245,14 +250,15 @@ a:hover {
   box-shadow: 0 0 0 var(--tinta);
 }
 
+/* Tinta sobre coral: papel sobre coral daba 3.22:1; tinta da >= 4.5:1 */
 .btn-primary {
   background: var(--coral);
-  color: var(--papel);
+  color: var(--tinta);
 }
 
 .btn-primary:hover {
   background: var(--coral-hover);
-  color: var(--papel);
+  color: var(--tinta);
 }
 
 .btn-secondary {
@@ -402,14 +408,15 @@ a:hover {
 }
 
 .step-btn {
-  padding: 6px 12px;
+  min-height: 48px;
+  padding: 6px 16px;
   background: var(--papel-claro);
   color: var(--tinta);
   border: 2px solid var(--tinta);
   border-radius: var(--radio-pill);
   box-shadow: 0 2px 0 var(--tinta);
   font-family: var(--font-cuerpo);
-  font-size: 0.84rem;
+  font-size: 0.95rem;
   font-weight: 600;
   white-space: nowrap;
   cursor: pointer;
@@ -557,6 +564,7 @@ a:hover {
 }
 
 .tab-btn {
+  min-height: 48px;
   padding: 9px 18px;
   background: var(--papel);
   color: var(--tinta);
@@ -722,7 +730,7 @@ a:hover {
 
 .oficios-grid {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: 18px;
   margin-bottom: 28px;
 }
@@ -1013,7 +1021,13 @@ a:hover {
 .colophon-links {
   display: flex;
   flex-wrap: wrap;
-  gap: 16px;
+  gap: 0 16px;
+}
+
+.colophon-links a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 48px;
 }
 
 /* ==========================================================================

@@ -36,10 +36,10 @@ typography:
     fontWeight: 400
     lineHeight: 1.3
   body:
-    fontFamily: "Avenir Next, Segoe UI, -apple-system, Helvetica Neue, Arial, sans-serif"
+    fontFamily: "Patrick Hand, Avenir Next, Segoe UI, -apple-system, Helvetica Neue, Arial, sans-serif"
     fontSize: "17px"
     fontWeight: 400
-    lineHeight: 1.65
+    lineHeight: 1.6
 rounded:
   md: "18px"
   lg: "26px"
@@ -49,7 +49,7 @@ spacing:
 components:
   button-primary:
     backgroundColor: "{colors.coral}"
-    textColor: "{colors.papel}"
+    textColor: "{colors.tinta}"
     typography: "{typography.button}"
     rounded: "{rounded.pill}"
     padding: "11px 26px"
@@ -112,7 +112,7 @@ Papel y tinta hacen el 90 %; cinco crayones planos hacen el resto, cada uno con 
 
 ## Typography
 **Display y botones:** Gochi Hand (local, OFL, sin CDN), con `cursive` de respaldo. **Cuerpo:** Patrick Hand según el kit.
-**Deriva:** la página usa Avenir Next / Segoe UI / system sans en el cuerpo (`--font-cuerpo`); Patrick Hand solo en notas (`--font-nota`).
+El cuerpo usa Patrick Hand (`--font-cuerpo`) a 17px con `size-adjust: 115%` en el @font-face, porque su x-altura es baja; la pila de respaldo es Avenir Next / Segoe UI / system sans.
 
 ### Hierarchy
 - **Display** (400, clamp 2rem–2.75rem, 1.15): título del hero.
@@ -135,7 +135,7 @@ Esquinas generosas: píldora (999px) para botones y etiquetas, 18px para tarjeta
 
 ## Components
 ### Buttons
-Píldora con contorno tinta 2.5px y sombra dura. **Primario:** coral con texto papel. **Secundario:** papel claro con texto tinta. Hover: sube 1px; activo: baja 4px. Alto mínimo 50px (**Deriva:** el kit pide ≥ 64px para lo que toca un niño; esta es una página de adultos).
+Píldora con contorno tinta 2.5px y sombra dura. **Primario:** coral con texto tinta (papel sobre coral daba 3.22:1; tinta da 3.85:1, por eso la etiqueta va a 24px, que cuenta como texto grande en WCAG). **Secundario:** papel claro con texto tinta. Hover: sube 1px; activo: baja 4px. **Objetivos táctiles:** ≥ 64px en la app infantil (regla dura del kit); ≥ 48px en esta página para adultos (botones, navegación, pestañas, selector de pantallas, enlaces del pie).
 ### Cards
 Tarjeta de principio: papel claro, filete suave 1.5px, 18px de radio, barrita de crayón de 44×5px en uno de los cinco colores. Panel Doctor: papel claro, filete 2px, 26px.
 ### Tabs / Step switcher

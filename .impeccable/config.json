@@ -1,0 +1,28 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "cream-palette",
+        "value": "*",
+        "files": [
+          "index.html",
+          "styles.css"
+        ],
+        "createdAt": "2026-12-23T03:15:16.769Z",
+        "reason": "user confirmed: #fffaf0 is the mandated brand paper color (brand kit KIT.md, PRODUCT.md, DESIGN.md \"papel\")"
+      },
+      {
+        "rule": "hard-offset-shadow",
+        "value": "*",
+        "files": [
+          "index.html",
+          "styles.css"
+        ],
+        "createdAt": "2026-12-23T03:15:16.798Z",
+        "reason": "user confirmed: 0 Npx 0 #3b2f2a ink shadow is the crayon-edge system of the brand kit (DESIGN.md Elevation)"
+      }
+    ]
+  }
+}
