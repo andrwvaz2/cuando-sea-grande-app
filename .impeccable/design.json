@@ -1,0 +1,155 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-22T20:00:00Z",
+  "title": "Design System: Cuando sea grande",
+  "extensions": {
+    "colorMeta": {
+      "coral": {
+        "role": "primary",
+        "displayName": "Coral",
+        "canonical": "#ef5b4b"
+      },
+      "tinta": {
+        "role": "neutral",
+        "displayName": "Tinta",
+        "canonical": "#3b2f2a"
+      },
+      "papel": {
+        "role": "neutral",
+        "displayName": "Papel",
+        "canonical": "#fffaf0"
+      },
+      "sol": {
+        "role": "secondary",
+        "displayName": "Sol",
+        "canonical": "#ffc933"
+      },
+      "cielo": {
+        "role": "secondary",
+        "displayName": "Cielo",
+        "canonical": "#4aa8e0"
+      },
+      "pasto": {
+        "role": "secondary",
+        "displayName": "Pasto",
+        "canonical": "#58b947"
+      },
+      "uva": {
+        "role": "secondary",
+        "displayName": "Uva",
+        "canonical": "#8e5bc0"
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Display",
+        "purpose": "Título del hero."
+      },
+      "title": {
+        "displayName": "Title",
+        "purpose": "Títulos de sección."
+      },
+      "button": {
+        "displayName": "Button",
+        "purpose": "Botones y pestañas."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Párrafos."
+      }
+    },
+    "shadows": [
+      {
+        "name": "crayon-edge",
+        "value": "0 4px 0 #3b2f2a",
+        "purpose": "Botones."
+      },
+      {
+        "name": "crayon-edge-sm",
+        "value": "0 2px 0 #3b2f2a",
+        "purpose": "Pestañas."
+      },
+      {
+        "name": "crayon-edge-lg",
+        "value": "0 6px 0 #3b2f2a",
+        "purpose": "Marco del teléfono."
+      }
+    ],
+    "motion": [
+      {
+        "name": "press",
+        "value": "0.12s ease",
+        "purpose": "Botón sube 1px en hover y baja 4px al presionar; se anula con prefers-reduced-motion."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "md",
+        "value": "900px"
+      },
+      {
+        "name": "sm",
+        "value": "720px"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "Acción principal de la página.",
+      "html": "<button class=\"ds-btn ds-btn-primary\">Jugar al Doctor ahora</button>",
+      "css": ".ds-btn{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:11px 26px;border:2.5px solid #3b2f2a;border-radius:999px;box-shadow:0 4px 0 #3b2f2a;font:1.3rem/1.1 'Gochi Hand',cursive;cursor:pointer}.ds-btn-primary{background:#ef5b4b;color:#fffaf0}.ds-btn-primary:hover{background:#e14d3d;transform:translateY(-1px);box-shadow:0 5px 0 #3b2f2a}.ds-btn:active{transform:translateY(4px);box-shadow:0 0 0 #3b2f2a}.ds-btn:focus-visible{outline:3px solid #4aa8e0;outline-offset:3px}"
+    },
+    {
+      "name": "Secondary Button",
+      "kind": "button",
+      "refersTo": "button-secondary",
+      "description": "Acción alternativa.",
+      "html": "<button class=\"ds-btn ds-btn-sec\">Descargar APK (Android)</button>",
+      "css": ".ds-btn{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:11px 26px;border:2.5px solid #3b2f2a;border-radius:999px;box-shadow:0 4px 0 #3b2f2a;font:1.3rem/1.1 'Gochi Hand',cursive;cursor:pointer}.ds-btn-sec{background:#fffdf8;color:#3b2f2a}.ds-btn-sec:hover{background:#f6eedf}.ds-btn:active{transform:translateY(4px);box-shadow:0 0 0 #3b2f2a}.ds-btn:focus-visible{outline:3px solid #4aa8e0;outline-offset:3px}"
+    },
+    {
+      "name": "Principle Card",
+      "kind": "card",
+      "refersTo": "card-principle",
+      "description": "Principio con barrita de crayón.",
+      "html": "<article class=\"ds-card\"><div class=\"ds-bar\"></div><h3>El juego termina</h3><p>Sesiones cortas con final.</p></article>",
+      "css": ".ds-card{background:#fffdf8;border:1.5px solid #e5d9c3;border-radius:18px;padding:24px 26px;color:#3b2f2a;font:17px/1.65 sans-serif}.ds-bar{width:44px;height:5px;border-radius:999px;background:#ef5b4b;margin-bottom:14px}.ds-card h3{font:1.4rem 'Gochi Hand',cursive;margin:0 0 6px}"
+    }
+  ],
+  "narrative": {
+    "northStar": "La hoja del cuaderno de un papá",
+    "overview": "Una hoja de cuaderno sobre la que alguien dibujó con crayones y una mano firme: papel crema, contornos gruesos de tinta café, colores planos, mucho aire.",
+    "keyCharacteristics": [
+      "Papel #fffaf0 siempre de fondo; la tinta (no el negro) dibuja el contorno.",
+      "Colores planos y pocos por pantalla (máximo 5 vivos); el color nunca es la única señal."
+    ],
+    "rules": [
+      {
+        "name": "The One Ink Rule",
+        "body": "El wordmark \"Cuando sea grande\" va en un solo color de tinta; las letras multicolor de las apps son del juego, no de la marca.",
+        "section": "colors"
+      },
+      {
+        "name": "The Text Contrast Rule",
+        "body": "Texto informativo solo en Tinta, Tinta suave o Uva; Coral/Cielo/Pasto/Sol como texto únicamente en display ≥ 48 px y decorativo.",
+        "section": "colors"
+      }
+    ],
+    "dos": [
+      "Do usar Papel #fffaf0 de fondo y Tinta #3b2f2a para texto y contorno.",
+      "Do respetar prefers-reduced-motion y mantener cualquier movimiento corto y de una sola vez."
+    ],
+    "donts": [
+      "Don't usar degradados, brillo, 3D, kawaii genérico ni arcoíris.",
+      "Don't pintar el wordmark de varios colores."
+    ]
+  },
+  "designMdFingerprint": {
+    "algorithm": "sha256",
+    "normalization": "lf-v1",
+    "digest": "b7ef1bd42f9a74ace70b7344bcff4301a1322827081db1cf770e3d47ee096c72"
+  }
+}
