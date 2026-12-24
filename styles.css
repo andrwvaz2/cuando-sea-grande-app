@@ -1162,3 +1162,21 @@ a:hover {
     transition-duration: 0.01ms !important;
   }
 }
+
+/* Video promocional: vertical 9:16, sin autoplay, sin sonido hasta que la persona lo pida */
+.video-frame {
+  max-width: 360px;
+  margin: 0 auto;
+  aspect-ratio: 9 / 16;
+  border: 3px solid var(--borde-suave);
+  border-radius: var(--radio-lg);
+  background: var(--papel-suave);
+  overflow: hidden;
+}
+.video-frame video {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.video-section .section-header { text-align: center; }
